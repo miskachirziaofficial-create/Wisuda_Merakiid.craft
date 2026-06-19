@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Wisuda | Graduation Celebration</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #fdf6e3 0%, #f4e4bc 45%, #dde6f5 100%);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .font-aesthetic {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 8px 32px 0 rgba(27, 42, 74, 0.15);
+        }
+        .glow-effect {
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+        }
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: float 8s linear infinite;
+            bottom: -50px;
+        }
+        /* Shake Animation for Wrong PIN */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .shake-effect {
+            animation: shake 0.4s ease-in-out;
+        }
+        /* PIN Dots active style */
+        .pin-dot.active {
+            background-color: #1b2a4a;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+
+        /* CHIBI BEAR ANIMATION CUSTOM CSS */
+        .bear-body {
+            background: #e6ba95;
+            box-shadow: inset -6px -6px 0px rgba(0,0,0,0.08);
+        }
+        .bear-ear {
+            background: #e6ba95;
+            box-shadow: inset -2px -2px 0px rgba(0,0,0,0.08);
+        }
+        .bear-ear-inner { background: #d4af37; }
+        .bear-muzzle { background: #fffdf0; }
+        .bear-blush { background: #f0c36d; filter: blur(1px); }
+
+        /* Graduation cap on the bear's head */
+        .bear-cap-top {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 34px;
+            height: 8px;
+            background: #1b2a4a;
+            border-radius: 2px;
+            z-index: 5;
+        }
+        .bear-cap-board {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%) rotate(0deg);
+            width: 48px;
+            height: 48px;
+            background: #1b2a4a;
+            border-radius: 3px;
+            z-index: 4;
+        }
+        .bear-cap-button {
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #d4af37;
+            border-radius: 50%;
+            z-index: 6;
+        }
+        .bear-cap-tassel {
+            position: absolute;
+            top: -6px;
+            left: calc(50% + 18px);
+            width: 2px;
+            height: 22px;
+            background: #d4af37;
+            z-index: 6;
+            transform-origin: top;
+        }
+        .bear-cap-tassel::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: -3px;
+            width: 8px;
+            height: 8px;
+            background: #d4af37;
+            border-radius: 50%;
+        }
+        
+        /* Chibi Bear Kiss Bye Animation Loop */
+        @keyframes chibiKiss {
+            0%, 100% { transform: scale(1); }
+            40% { transform: scale(1.03) translateY(-4px); }
+            50% { transform: rotate(-3deg); }
+            55% { transform: rotate(3deg); }
+        }
+        .animate-chibi {
+            animation: chibiKiss 2.5s infinite ease-in-out;
+        }
+
+        @keyframes handBlow {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            35% { transform: translate(-2px, -6px) rotate(-15deg); }
+            45% { transform: translate(8px, 4px) rotate(20deg); }
+        }
+        .animate-bear-hand {
+            animation: handBlow 2.5s infinite ease-in-out;
+            transform-origin: bottom left;
+        }
+
+        /* Flying Graduation Caps from Celebration Bear */
+        @keyframes capPop {
+            0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            100% { transform: translate(60px, -50px) scale(1.3) rotate(25deg); opacity: 0; }
+        }
+        .kiss-heart-1 {
+            animation: capPop 2.5s infinite linear;
+            animation-delay: 1.1s;
+        }
+        .kiss-heart-2 {
+            animation: capPop 2.5s infinite linear;
+            animation-delay: 1.3s;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.6); border-radius: 10px; }
+
+        /* ===== SCRAPBOOK ENVELOPE STYLE ===== */
+
+.envelope-wrapper {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 170px;
+}
+
+.envelope-box {
+    position: relative;
+    width: 150px;
+    height: 120px;
+}
+
+/* Main Envelope */
+.env-body {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 100px;
+    background: #c9a77c;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.12),
+        inset 0 -8px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.35s ease;
+}
+
+.envelope-wrapper:hover .env-body {
+    transform: translateY(-3px);
+}
+
+/* Bottom Fold */
+.env-bottom-left {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 0 60px 75px;
+    border-color: transparent transparent #b58f62 transparent;
+}
+
+.env-bottom-right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 75px 60px 0;
+    border-color: transparent #b58f62 transparent transparent;
+}
+
+/* Top Flap */
+.env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 55px 75px 0 75px;
+    border-color: #a67c52 transparent transparent transparent;
+    transform-origin: top center;
+    transition: transform 0.6s ease;
+    z-index: 4;
+}
+
+.env-flap.opened {
+    transform: rotateX(180deg);
+}
+
+/* Letter */
+.env-letter {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 85px;
+
+    background: #f6f0e4;
+    border: 1px solid #e0d4bc;
+    border-radius: 6px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.12);
+
+    z-index: 2;
+    opacity: 0;
+
+    transition: all 0.65s cubic-bezier(.34, 1.56, .64, 1);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px;
+}
+
+/* Scrapbook Paper Texture */
+.env-letter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 22px,
+            rgba(0, 0, 0, 0.03) 23px
+        );
+    pointer-events: none;
+}
+
+/* Letter comes out halfway */
+.env-letter.slide-up {
+    transform: translateX(-50%) translateY(-45px);
+    opacity: 1;
+}
+
+.letter-inner {
+    text-align: center;
+}
+
+.letter-heart {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.letter-text {
+    font-size: 10px;
+    color: #6d5640;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+/* Icon */
+.env-icon {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    color: #7b5b3f;
+    font-size: 22px;
+    z-index: 3;
+    transition: opacity 0.3s;
+}
+
+.env-icon.hide {
+    opacity: 0;
+}
+
+/* All envelopes same scrapbook color */
+.env-purple,
+.env-yellow,
+.env-rose {
+    background: #c9a77c !important;
+}
+
+.env-bl-purple,
+.env-bl-yellow,
+.env-bl-rose {
+    border-color: transparent transparent #b58f62 transparent !important;
+}
+
+.env-br-purple,
+.env-br-yellow,
+.env-br-rose {
+    border-color: transparent #b58f62 transparent transparent !important;
+}
+
+.env-flap-purple,
+.env-flap-yellow,
+.env-flap-rose {
+    border-color: #a67c52 transparent transparent transparent !important;
+}
+
+.env-icon-purple,
+.env-icon-yellow,
+.env-icon-rose {
+    color: #7b5b3f !important;
+}
+
+/* Label */
+.env-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6d5640;
+    letter-spacing: 0.5px;
+}
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <div id="floatingControls" class="hidden fixed top-5 right-5 z-50 flex flex-col gap-3">
+        <button id="musicBtn" class="glass w-12 h-12 rounded-full flex items-center justify-center text-[#1b2a4a] hover:scale-110 transition shadow-lg cursor-pointer">
+            <i id="musicIcon" class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <audio id="bgMusic" loop src="music.mp3" preload="auto"></audio>
+
+    <section id="passwordScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#fdf6e3] to-[#dde6f5] px-4">
+        <div id="passwordBox" class="glass p-6 md:p-8 rounded-3xl max-w-sm w-full text-center transition-all duration-300 shadow-2xl">
+            <div class="w-14 h-14 bg-amber-100 text-[#1b2a4a] rounded-full flex items-center justify-center mx-auto mb-3 text-xl shadow-inner">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2 class="text-lg font-bold text-gray-800 mb-1">Masukkan 6 Digit Kode Spesial</h2>
+            <p class="text-xs text-gray-500 mb-5">clue: tanggal wisudamu.</p>
+            
+            <div class="flex gap-3 justify-center mb-6">
+                <div class="pin-dot w-3.5 h-3.5 rounded-full bg-white border border-amber-300 transition-all duration-200 shadow-inner"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full bg-white border border-amber-300 transition-all duration-200 shadow-inner"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full bg-white border border-amber-300 transition-all duration-200 shadow-inner"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full bg-white border border-amber-300 transition-all duration-200 shadow-inner"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full bg-white border border-amber-300 transition-all duration-200 shadow-inner"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full bg-white border border-amber-300 transition-all duration-200 shadow-inner"></div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-3 max-w-[280px] mx-auto mb-4">
+                <button onclick="pressKey('1')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">1</button>
+                <button onclick="pressKey('2')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">2</button>
+                <button onclick="pressKey('3')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">3</button>
+                
+                <button onclick="pressKey('4')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">4</button>
+                <button onclick="pressKey('5')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">5</button>
+                <button onclick="pressKey('6')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">6</button>
+                
+                <button onclick="pressKey('7')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">7</button>
+                <button onclick="pressKey('8')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">8</button>
+                <button onclick="pressKey('9')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">9</button>
+                
+                <button onclick="clearKey()" class="bg-red-50 text-red-500 hover:bg-red-100 active:scale-90 font-medium text-sm py-3 rounded-2xl shadow-sm transition cursor-pointer"><i class="fas fa-trash-can"></i></button>
+                <button onclick="pressKey('0')" class="bg-white/80 hover:bg-amber-100 active:scale-90 font-semibold text-lg py-3 rounded-2xl shadow-sm border border-amber-100/40 text-gray-700 transition cursor-pointer">0</button>
+                <button onclick="deleteKey()" class="bg-amber-50 text-amber-700 hover:bg-amber-100 active:scale-90 font-medium text-sm py-3 rounded-2xl shadow-sm transition cursor-pointer"><i class="fas fa-backspace"></i></button>
+            </div>
+            
+            <p id="errorMsg" class="text-xs text-red-500 font-medium h-4 opacity-0 transition-opacity mb-2">Kode PIN salah! Coba ingat-ingat lagi yuk 🥺</p>
+        </div>
+    </section>
+
+    <section id="landing-sec" class="hidden min-h-screen flex flex-col items-center justify-center relative px-4 text-center overflow-hidden">
+        <div class="glass p-8 md:p-12 rounded-3xl max-w-3xl w-full transform transition duration-1000 scale-100 glow-effect relative flex flex-col items-center">
+            
+            <div class="absolute top-6 left-1/2 transform -translate-x-1/2 w-full text-center pointer-events-none z-10">
+                <span class="text-[10px] md:text-xs uppercase tracking-widest text-[#1b2a4a] font-bold bg-amber-100/70 px-4 py-1.5 rounded-full inline-block shadow-xs border border-amber-200/30">
+                    merakiid.craft
+                </span>
+            </div>
+            
+            <div class="mt-10 w-full flex flex-col items-center">
+                <h1 class="font-bold text-gray-800 mb-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+                    <span class="text-4xl sm:text-5xl md:text-6xl tracking-tight">Selamat Wisuda,</span> 
+                    <span class="font-aesthetic text-[#1b2a4a] text-4xl sm:text-5xl md:text-5xl" id="receiverName">Reza</span>
+                    <i class="fas fa-graduation-cap text-amber-500 text-2xl sm:text-3xl md:text-3xl animate-pulse ml-1"></i>
+                </h1>
+                
+                <p class="text-sm text-gray-600 my-6 max-w-md mx-auto leading-relaxed">Ini persembahan kecil untuk merayakan pencapaian besar dan perjuangan panjangmu.</p>
+                
+                <div id="envelope" class="bg-white/80 border-2 border-dashed border-amber-300 rounded-2xl p-6 my-4 cursor-pointer hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col items-center group w-full max-w-md">
+                    <i class="fas fa-scroll text-5xl text-amber-500 group-hover:scale-110 transition duration-300"></i>
+                    <span class="text-sm font-medium text-[#1b2a4a] mt-4 animate-pulse">Ada kado spesial buat wisudamu</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="letterModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 transition-opacity duration-300">
+        <div class="bg-[#fffdf9] p-6 md:p-8 rounded-2xl max-w-lg w-full shadow-2xl border border-amber-100 relative transform transition-transform duration-300 scale-95 flex flex-col justify-between min-h-[350px]">
+            <div class="absolute -top-4 -left-3 text-4xl text-amber-200 transform -rotate-12"><i class="fas fa-quote-left"></i></div>
+            
+            <div class="flex-1 pt-4">
+                <h3 class="font-aesthetic text-3xl text-[#1b2a4a] mb-4 border-b border-dashed border-amber-200 pb-2">Dear Reza... 🎓</h3>
+                <p class="text-sm md:text-base text-gray-700 leading-relaxed italic">
+                    "Hai! Terpikir buat bikin halaman kecil ini cuma buat bilang selamat dan terima kasih, karena sudah berjuang sejauh ini sampai akhirnya tiba di hari kelulusanmu. Makasih ya buat semua kerja keras, malam-malam lemburnya, dan semangat yang nggak pernah padam. Semoga lembaran digital ini bisa bikin kamu makin bangga sama dirimu sendiri hari ini! ✨"
+                </p>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-gray-100">
+                <span class="font-aesthetic text-xl text-[#1b2a4a]">— Yang Selalu Bangga Padamu</span>
+                <button onclick="closeLetterModal()" class="bg-[#1b2a4a] hover:bg-[#28406f] text-white font-semibold text-xs px-5 py-2.5 rounded-full shadow-md transition transform active:scale-95 cursor-pointer">
+                    Mulai Rayakan ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main id="mainContent" class="hidden opacity-0 transition-opacity duration-1000">
+        
+        <section class="py-20 px-4 max-w-4xl mx-auto text-center">
+            <div class="glass p-8 rounded-3xl shadow-xl">
+                <h2 id="customHeader" class="text-2xl font-bold mb-2">Hari Kelulusanmu</h2>
+                <p id="customSubheader" class="text-sm text-gray-600 mb-6">Hari penting yang akan selalu dikenang:</p>
+                <div class="max-w-md mx-auto bg-white/60 p-6 rounded-2xl shadow-inner border border-white/40">
+                    <div id="customDateDisplay" class="font-aesthetic text-4xl md:text-5xl text-[#1b2a4a] mb-2">25 Mei 2024</div>
+                    <p id="customGreeting" class="text-sm text-gray-500 italic mt-2">"Sejak hari itu, satu perjalanan besar resmi tuntas dan babak baru pun dimulai."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-4 max-w-2xl mx-auto">
+            <div class="glass p-8 rounded-3xl shadow-xl relative min-h-[300px] flex flex-col justify-between">
+                <div class="absolute -top-4 -left-3 text-4xl text-amber-300 transform -rotate-12"><i class="fas fa-quote-left"></i></div>
+                <div class="text-lg md:text-xl leading-relaxed text-gray-700 italic font-medium p-4" id="typingLetter"></div>
+                <div class="text-right font-aesthetic text-2xl text-[#1b2a4a] mt-4">— Untuk Wisudawan Terbaik</div>
+            </div>
+        </section>
+
+        <section class="py-16 px-4 text-center max-w-xl mx-auto">
+            <div class="glass p-8 rounded-3xl shadow-xl">
+                <h2 class="text-2xl font-bold mb-2">Ketuk untuk Membuka Kejutan 🎁</h2>
+                <p class="text-xs text-gray-500 mb-8">Ada kotak kado kelulusan yang menunggu sentuhanmu!</p>
+                
+                <div id="giftBoxContainer" class="cursor-pointer inline-block transition transform hover:scale-105 duration-300">
+                    <div id="giftIcon" class="text-8xl text-[#1b2a4a] filter drop-shadow-md animate-bounce">
+                        <i class="fas fa-box"></i>
+                    </div>
+                </div>
+
+                <div id="surpriseMessage" class="hidden mt-6 p-5 bg-white/80 border border-amber-200 rounded-2xl animate-fade-in flex flex-col items-center">
+                    <p class="text-sm font-semibold text-[#1b2a4a] mb-1">🎉 SELAMAT WISUDA! 🎉</p>
+                    <p class="text-gray-700 text-sm mb-5">"Kamu adalah bukti bahwa kerja keras dan kesabaran selalu berbuah hasil. Selamat menyandang gelar baru, lembar baru menantimu!"</p>
+                    
+                    <audio id="voiceNoteAudio" src="voice_note_sample.mp3" preload="auto"></audio>
+
+                    <div class="w-full max-w-xs bg-amber-50/70 border border-amber-200/60 rounded-2xl p-4 flex items-center gap-4 shadow-xs">
+                        <button id="vnPlayBtn" class="w-10 h-10 bg-[#1b2a4a] text-white rounded-full flex items-center justify-center hover:bg-[#28406f] transition active:scale-95 cursor-pointer">
+                            <i id="vnPlayIcon" class="fas fa-play ml-0.5"></i>
+                        </button>
+                        <div class="flex-1 text-left">
+                            <p class="text-xs font-bold text-gray-700 mb-1"><i class="fas fa-microphone mr-1 text-amber-500"></i> Pesan Suara Untukmu</p>
+                            <div class="w-full bg-amber-200/50 h-1.5 rounded-full overflow-hidden relative cursor-pointer" id="vnProgressBar">
+                                <div id="vnProgressJuice" class="bg-[#1b2a4a] h-full w-0 transition-all duration-100"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-400 mt-1 font-medium">
+                                <span id="vnCurrentTime">0:00</span>
+                                <span id="vnDuration">0:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-4 max-w-5xl mx-auto">
+            <h2 class="text-center text-3xl font-bold mb-10">Kenangan Perjuangan Kita ✨</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 justify-items-center">
+                <div class="bg-white p-4 pb-10 shadow-xl rounded-sm transform -rotate-3 hover:rotate-0 hover:scale-105 transition duration-300 max-w-[260px]">
+                    <div class="w-full h-48 bg-gray-200 overflow-hidden mb-4 rounded-sm">
+                        <img src="foto_1.jpeg" alt="Memory 1" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-aesthetic text-xl text-center text-gray-700">Awal Mula Berjuang</p>
+                </div>
+                <div class="bg-white p-4 pb-10 shadow-xl rounded-sm transform rotate-2 hover:rotate-0 hover:scale-105 transition duration-300 max-w-[260px]">
+                    <div class="w-full h-48 bg-gray-200 overflow-hidden mb-4 rounded-sm">
+                        <img src="foto_2.jpeg" alt="Memory 2" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-aesthetic text-xl text-center text-gray-700">Lembur & Sidang Akhir</p>
+                </div>
+                <div class="bg-white p-4 pb-10 shadow-xl rounded-sm transform -rotate-1 hover:rotate-0 hover:scale-105 transition duration-300 max-w-[260px]">
+                    <div class="w-full h-48 bg-gray-200 overflow-hidden mb-4 rounded-sm">
+                        <img src="foto_3.jpeg" alt="Memory 3" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-aesthetic text-xl text-center text-gray-700">Toga & Kebanggaan</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-4 max-w-xl mx-auto">
+            <div class="glass p-6 rounded-3xl shadow-xl flex flex-col h-[400px] justify-between">
+                <div class="border-b border-gray-200/40 pb-3 flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-green-400 animate-pulse"></div>
+                    <p class="text-xs font-semibold text-gray-600">Interactive Flashback Chat</p>
+                </div>
+                <div id="chatWindow" class="flex-1 overflow-y-auto py-4 space-y-3 pr-2 text-xs md:text-sm">
+                    <div class="bg-amber-100 text-[#1b2a4a] p-3 rounded-2xl rounded-tl-none max-w-[80%]">
+                        Eh, kamu inget ga pas dulu revisi skripsi sampe begadang terus deg-degan pas sidang? 😂
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-gray-200/40 flex gap-2">
+                    <button onclick="triggerChatReply(1)" id="replyBtn1" class="glass px-3 py-2 rounded-xl text-xs font-medium hover:bg-[#1b2a4a] hover:text-white transition cursor-pointer">"Inget banget! Itu epik sih!"</button>
+                    <button onclick="triggerChatReply(2)" id="replyBtn2" class="glass px-3 py-2 rounded-xl text-xs font-medium hover:bg-[#1b2a4a] hover:text-white transition cursor-pointer">"Hahaha asli, capek tapi worth it"</button>
+                </div>
+            </div>
+
+            <div class="text-center mt-10">
+                <button onclick="openChibiModal()" class="glass px-6 py-3 rounded-full text-xs font-bold tracking-wider text-[#1b2a4a] bg-white/80 hover:bg-amber-50 hover:scale-105 transition-all duration-300 shadow-md cursor-pointer border border-amber-200">
+                    <i class="fas fa-graduation-cap mr-2 animate-bounce"></i> Buka Kado Lucu Ini Paw! 🐾
+                </button>
+            </div>
+        </section>
+
+        <section class="py-16 px-4 max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl font-bold mb-2">Kapsul Waktu: "Buka Saat Kamu..."</h2>
+            <p class="text-xs text-gray-500 mb-8">Ketuk amplop sesuai perasaanmu sekarang 🎓</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 justify-items-center">
+
+                <!-- Amplop 1: Cemas -->
+                <div class="envelope-wrapper" onclick="openEnvelope(this, 0)">
+                    <div class="envelope-box">
+                        <div class="env-body">
+                            <div class="env-flap" id="flap-0"></div>
+                            <div class="env-bottom-left"></div>
+                            <div class="env-bottom-right"></div>
+                            <div class="env-icon"><i class="fas fa-cloud-rain"></i></div>
+                        </div>
+                        <div class="env-letter" id="letter-0">
+                            <div class="letter-inner">
+                                <div class="letter-heart">🎓</div>
+                                <p class="letter-text" id="ltext-0"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="env-label">Cemas / Lelah</p>
+                </div>
+
+                <!-- Amplop 2: Overthinking Masa Depan -->
+                <div class="envelope-wrapper" onclick="openEnvelope(this, 1)">
+                    <div class="envelope-box">
+                        <div class="env-body env-purple">
+                            <div class="env-flap env-flap-purple" id="flap-1"></div>
+                            <div class="env-bottom-left env-bl-purple"></div>
+                            <div class="env-bottom-right env-br-purple"></div>
+                            <div class="env-icon env-icon-purple"><i class="fas fa-brain"></i></div>
+                        </div>
+                        <div class="env-letter" id="letter-1">
+                            <div class="letter-inner">
+                                <div class="letter-heart">🎓</div>
+                                <p class="letter-text" id="ltext-1"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="env-label">Bingung Masa Depan</p>
+                </div>
+
+                <!-- Amplop 3: Bangga -->
+                <div class="envelope-wrapper" onclick="openEnvelope(this, 2)">
+                    <div class="envelope-box">
+                        <div class="env-body env-yellow">
+                            <div class="env-flap env-flap-yellow" id="flap-2"></div>
+                            <div class="env-bottom-left env-bl-yellow"></div>
+                            <div class="env-bottom-right env-br-yellow"></div>
+                            <div class="env-icon env-icon-yellow"><i class="fas fa-sun"></i></div>
+                        </div>
+                        <div class="env-letter" id="letter-2">
+                            <div class="letter-inner">
+                                <div class="letter-heart">🎓</div>
+                                <p class="letter-text" id="ltext-2"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="env-label">Bangga & Lega</p>
+                </div>
+
+                <!-- Amplop 4: Kangen Kampus -->
+                <div class="envelope-wrapper" onclick="openEnvelope(this, 3)">
+                    <div class="envelope-box">
+                        <div class="env-body env-rose">
+                            <div class="env-flap env-flap-rose" id="flap-3"></div>
+                            <div class="env-bottom-left env-bl-rose"></div>
+                            <div class="env-bottom-right env-br-rose"></div>
+                            <div class="env-icon env-icon-rose"><i class="fas fa-graduation-cap"></i></div>
+                        </div>
+                        <div class="env-letter" id="letter-3">
+                            <div class="letter-inner">
+                                <div class="letter-heart">🎓</div>
+                                <p class="letter-text" id="ltext-3"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="env-label">Kangen Kampus</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-20 px-4 text-center">
+            <h2 class="font-aesthetic text-4xl md:text-5xl text-[#1b2a4a] mb-4">Selamat atas kelulusanmu, sebuah awal baru menanti.</h2>
+            <p class="text-xs text-gray-500 mb-8">Setiap perjuangan adalah lembaran berharga yang akan selalu jadi bagian dari ceritamu.</p>
+            <button onclick="replayExperience()" class="glass px-6 py-2 rounded-full text-xs font-semibold text-gray-700 hover:bg-white transition cursor-pointer">
+                <i class="fas fa-rotate-left mr-2"></i> Putar Kembali Pengalaman
+            </button>
+        </section>
+
+    </main>
+
+    <!-- CHIBI BEAR MODAL POPUP -->
+    <div id="chibiModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-6 rounded-3xl max-w-xs w-full shadow-2xl border-2 border-amber-200 relative transform transition-transform duration-300 scale-95 flex flex-col items-center text-center overflow-hidden">
+            
+            <!-- Close Button -->
+            <button onclick="closeChibiModal()" class="absolute top-3 right-3 text-gray-400 hover:text-[#1b2a4a] transition cursor-pointer w-7 h-7 flex items-center justify-center rounded-full bg-gray-100">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Chibi Speech Bubble -->
+            <div class="relative bg-amber-50 border border-amber-200 text-[#1b2a4a] font-bold px-4 py-2 rounded-2xl text-sm mb-6 mt-4 shadow-xs animate-pulse">
+                Selamat Wisuda! 🧸🎓
+                <div class="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 rotate-45 w-3 h-3 bg-amber-50 border-r border-b border-amber-200"></div>
+            </div>
+
+            <!-- Pure CSS Chibi Bear Container -->
+            <div class="w-32 h-32 relative flex items-center justify-center mb-4 animate-chibi">
+                <!-- Flying Graduation Caps -->
+                <i class="fas fa-graduation-cap text-[#1b2a4a] absolute text-xl opacity-0 kiss-heart-1 z-20" style="bottom: 45px; left: 55px;"></i>
+                <i class="fas fa-graduation-cap text-amber-500 absolute text-sm opacity-0 kiss-heart-2 z-20" style="bottom: 50px; left: 60px;"></i>
+
+                <!-- Ears -->
+                <div class="bear-ear w-8 h-8 rounded-full absolute top-2 left-3 flex items-center justify-center">
+                    <div class="bear-ear-inner w-4 h-4 rounded-full"></div>
+                </div>
+                <div class="bear-ear w-8 h-8 rounded-full absolute top-2 right-3 flex items-center justify-center">
+                    <div class="bear-ear-inner w-4 h-4 rounded-full"></div>
+                </div>
+                
+                <!-- Main Head/Body -->
+                <div class="bear-body w-24 h-24 rounded-full relative flex flex-col items-center justify-center">
+                    <!-- Graduation Cap -->
+                    <div class="bear-cap-board"></div>
+                    <div class="bear-cap-top"></div>
+                    <div class="bear-cap-button"></div>
+                    <div class="bear-cap-tassel"></div>
+                    <!-- Eyes -->
+                    <div class="flex justify-between w-14 absolute top-9 px-1">
+                        <div class="w-2.5 h-2.5 bg-gray-800 rounded-full relative">
+                            <div class="w-0.5 h-0.5 bg-white rounded-full absolute top-0.5 left-0.5"></div>
+                        </div>
+                        <div class="w-2.5 h-2.5 bg-gray-800 rounded-full relative">
+                            <div class="w-0.5 h-0.5 bg-white rounded-full absolute top-0.5 left-0.5"></div>
+                        </div>
+                    </div>
+                    <!-- Blushes -->
+                    <div class="flex justify-between w-20 absolute top-12">
+                        <div class="bear-blush w-3.5 h-2 rounded-full"></div>
+                        <div class="bear-blush w-3.5 h-2 rounded-full"></div>
+                    </div>
+                    <!-- Muzzle & Nose -->
+                    <div class="bear-muzzle w-9 h-7 rounded-full absolute bottom-5 flex flex-col items-center justify-center pt-0.5">
+                        <div class="w-3 h-1.5 bg-gray-800 rounded-full mb-0.5"></div>
+                        <div class="w-4 h-2 border-b-2 border-gray-800 rounded-b-full"></div>
+                    </div>
+                    <!-- Cheering Hand -->
+                    <div class="animate-bear-hand bear-body w-5 h-5 rounded-full absolute bottom-4 right-1 border border-amber-700/10 flex items-center justify-center">
+                        <span class="text-[7px]">🎉</span>
+                    </div>
+                    <!-- Right Hand -->
+                    <div class="bear-body w-5 h-5 rounded-full absolute bottom-4 left-1"></div>
+                </div>
+            </div>
+
+            <p class="text-xs font-semibold text-gray-500 px-4 mb-2">Yeay~! Beruang chibi ini ikut merayakan hari kelulusanmu dengan penuh suka cita!</p>
+        </div>
+    </div>
+
+    <footer class="py-8 text-center border-t border-gray-200/10 text-xs text-gray-500 flex flex-col items-center gap-2 mt-auto w-full">
+        <div class="flex items-center gap-2 font-medium">
+            <i class="fas fa-graduation-cap text-[#1b2a4a] animate-pulse"></i>
+            <span>Crafted with pride for <span class="font-bold text-gray-700">Reza</span></span>
+        </div>
+        <p class="text-[10px] opacity-70">@merakiid.craft</p>
+    </footer>
+
+    <script>
+        // ================= CONFIGURATION DATA =================
+        const CORRECT_PIN = '250507';   
+        
+        const MILESTONE_CONFIG = {
+            header: "Hari Kelulusanmu",
+            subheader: "Hari penting yang akan selalu dikenang:",
+            date: "25 Mei 2024",
+            greeting: '"Sejak hari itu, satu perjalanan besar resmi tuntas dan babak baru pun dimulai."'
+        };
+        // ======================================================
+
+        let currentPin = "";
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const envelope = document.getElementById('envelope');
+        const landingSec = document.getElementById('landing-sec');
+        const mainContent = document.getElementById('mainContent');
+        const letterModal = document.getElementById('letterModal');
+        const typingLetter = document.getElementById('typingLetter');
+        const giftBoxContainer = document.getElementById('giftBoxContainer');
+        const giftIcon = document.getElementById('giftIcon');
+        const surpriseMessage = document.getElementById('surpriseMessage');
+        const chatWindow = document.getElementById('chatWindow');
+        const chibiModal = document.getElementById('chibiModal');
+
+        const vnAudio = document.getElementById('voiceNoteAudio');
+        const vnPlayBtn = document.getElementById('vnPlayBtn');
+        const vnPlayIcon = document.getElementById('vnPlayIcon');
+        const vnProgressJuice = document.getElementById('vnProgressJuice');
+        const vnProgressBar = document.getElementById('vnProgressBar');
+        const vnCurrentTime = document.getElementById('vnCurrentTime');
+        const vnDuration = document.getElementById('vnDuration');
+
+        document.getElementById('customHeader').innerText = MILESTONE_CONFIG.header;
+        document.getElementById('customSubheader').innerText = MILESTONE_CONFIG.subheader;
+        document.getElementById('customDateDisplay').innerText = MILESTONE_CONFIG.date;
+        document.getElementById('customGreeting').innerText = MILESTONE_CONFIG.greeting;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            playAudioSecurely();
+        });
+
+        function updatePinDisplay() {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, index) => {
+                if (index < currentPin.length) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function pressKey(num) {
+            if (currentPin.length < 6) {
+                currentPin += num;
+                updatePinDisplay();
+                document.getElementById('errorMsg').classList.add('opacity-0');
+                if (currentPin.length === 6) {
+                    setTimeout(verifyPin, 250);
+                }
+            }
+        }
+
+        function clearKey() {
+            currentPin = "";
+            updatePinDisplay();
+            document.getElementById('errorMsg').classList.add('opacity-0');
+        }
+
+        function deleteKey() {
+            if (currentPin.length > 0) {
+                currentPin = currentPin.slice(0, -1);
+                updatePinDisplay();
+                document.getElementById('errorMsg').classList.add('opacity-0');
+            }
+        }
+
+        let isMusicPlaying = false;
+        function playAudioSecurely() {
+            bgMusic.play()
+            .then(() => {
+                isMusicPlaying = true;
+                musicIcon.className = "fas fa-pause";
+                bgMusic.volume = 0.4;
+            })
+            .catch((err) => {
+                console.log("Autoplay awal ditahan oleh browser.");
+            });
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicIcon.className = "fas fa-music";
+            } else {
+                bgMusic.play();
+                musicIcon.className = "fas fa-pause";
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+
+        function verifyPin() {
+            const passwordBox = document.getElementById('passwordBox');
+            if (currentPin === CORRECT_PIN) {
+                playAudioSecurely();
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 }, colors: ['#1b2a4a', '#d4af37', '#ffffff'] });
+                document.getElementById('passwordScreen').classList.add('hidden');
+                landingSec.classList.remove('hidden');
+                document.getElementById('floatingControls').classList.remove('hidden');
+                createParticles();
+            } else {
+                passwordBox.classList.add('shake-effect');
+                document.getElementById('errorMsg').classList.remove('opacity-0');
+                setTimeout(() => {
+                    passwordBox.classList.remove('shake-effect');
+                    clearKey();
+                }, 500);
+            }
+        }
+
+        envelope.addEventListener('click', () => {
+            letterModal.classList.remove('hidden');
+            setTimeout(() => {
+                letterModal.querySelector('div').classList.remove('scale-95');
+                letterModal.querySelector('div').classList.add('scale-100');
+            }, 50);
+        });
+
+        function closeLetterModal() {
+            letterModal.querySelector('div').classList.add('scale-95');
+            letterModal.classList.add('opacity-0');
+            setTimeout(() => {
+                letterModal.classList.add('hidden');
+                landingSec.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                setTimeout(() => {
+                    mainContent.classList.remove('opacity-0');
+                    startTypingEffect();
+                }, 50);
+            }, 300);
+        }
+
+        const letterText = "Sejak kamu memulai perjalanan ini, aku tahu betapa beratnya jatuh bangun yang kamu lewati. Setiap revisi, setiap deadline, setiap malam yang terasa berat selalu berhasil kamu lalui dengan caramu sendiri. Terima kasih ya sudah berjuang sejauh ini, dan selamat menyandang gelar barumu.";
+        let textIndex = 0;
+        function startTypingEffect() {
+            if (textIndex < letterText.length) {
+                typingLetter.innerHTML += letterText.charAt(textIndex);
+                textIndex++;
+                setTimeout(startTypingEffect, 40);
+            }
+        }
+
+        let giftOpened = false;
+        giftBoxContainer.addEventListener('click', () => {
+            if (!giftOpened) {
+                if (bgMusic) bgMusic.volume = 0.15;
+                giftIcon.innerHTML = '<i class="fas fa-box-open text-amber-500"></i>';
+                giftIcon.classList.remove('animate-bounce');
+                surpriseMessage.classList.remove('hidden');
+                confetti({ particleCount: 150, spread: 80, colors: ['#1b2a4a', '#d4af37', '#ffffff'] });
+                giftOpened = true;
+            }
+        });
+
+        vnPlayBtn.addEventListener('click', () => {
+            if (vnAudio.paused) {
+                vnAudio.play();
+                vnPlayIcon.className = "fas fa-pause";
+                if (bgMusic) bgMusic.volume = 0.08;
+            } else {
+                vnAudio.pause();
+                vnPlayIcon.className = "fas fa-play ml-0.5";
+                if (bgMusic) bgMusic.volume = 0.25;
+            }
+        });
+
+        vnAudio.addEventListener('loadedmetadata', () => {
+            vnDuration.innerText = formatTime(vnAudio.duration);
+        });
+
+        vnAudio.addEventListener('timeupdate', () => {
+            const progressPercentage = (vnAudio.currentTime / vnAudio.duration) * 100;
+            vnProgressJuice.style.width = `${progressPercentage}%`;
+            vnCurrentTime.innerText = formatTime(vnAudio.currentTime);
+        });
+
+        vnAudio.addEventListener('ended', () => {
+            vnPlayIcon.className = "fas fa-play ml-0.5";
+            vnProgressJuice.style.width = "0%";
+            vnCurrentTime.innerText = "0:00";
+            if (bgMusic) bgMusic.volume = 0.4;
+        });
+
+        vnProgressBar.addEventListener('click', (e) => {
+            const coordX = e.offsetX;
+            const totalWidth = vnProgressBar.clientWidth;
+            const clickPositionPercentage = coordX / totalWidth;
+            vnAudio.currentTime = clickPositionPercentage * vnAudio.duration;
+        });
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        function triggerChatReply(option) {
+            const replyBtn1 = document.getElementById('replyBtn1');
+            const replyBtn2 = document.getElementById('replyBtn2');
+            let userText = option === 1 ? replyBtn1.innerText : replyBtn2.innerText;
+            
+            chatWindow.innerHTML += `
+                <div class="bg-[#1b2a4a] text-white p-3 rounded-2xl rounded-tr-none max-w-[80%] ml-auto text-right">
+                    ${userText}
+                </div>
+            `;
+            replyBtn1.style.display = 'none';
+            replyBtn2.style.display = 'none';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            setTimeout(() => {
+                chatWindow.innerHTML += `
+                    <div class="bg-amber-100 text-[#1b2a4a] p-3 rounded-2xl rounded-tl-none max-w-[80%]">
+                        Hahaha kan! Tapi semua itu yang akhirnya nganterin kamu sampai pakai toga. Semoga ke depannya makin banyak pencapaian baru yang bisa kita rayakan bareng! 🎓
+                    </div>
+                `;
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }, 1200);
+        }
+
+        // CHIBI BEAR MODAL HANDLERS
+        function openChibiModal() {
+            chibiModal.classList.remove('hidden');
+            setTimeout(() => {
+                chibiModal.classList.remove('opacity-0');
+                chibiModal.querySelector('div').classList.remove('scale-95');
+                chibiModal.querySelector('div').classList.add('scale-100');
+            }, 50);
+            confetti({ particleCount: 40, scalar: 1.2, angle: 60, spread: 55, origin: { x: 0.1, y: 0.8 }, colors: ['#1b2a4a', '#d4af37'] });
+            confetti({ particleCount: 40, scalar: 1.2, angle: 120, spread: 55, origin: { x: 0.9, y: 0.8 }, colors: ['#1b2a4a', '#d4af37'] });
+        }
+
+        function closeChibiModal() {
+            chibiModal.querySelector('div').classList.remove('scale-100');
+            chibiModal.querySelector('div').classList.add('scale-95');
+            chibiModal.classList.add('opacity-0');
+            setTimeout(() => {
+                chibiModal.classList.add('hidden');
+            }, 300);
+        }
+
+        function createParticles() {
+            const particleCount = 18;
+            const icons = ['fa-graduation-cap', 'fa-star', 'fa-scroll', 'fa-award'];
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('i');
+                const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                p.className = `fas ${randomIcon} particle text-amber-500/40 text-lg md:text-xl`;
+                p.style.left = `${Math.random() * 100}vw`;
+                p.style.animationDelay = `${Math.random() * 6}s`;
+                p.style.animationDuration = `${5 + Math.random() * 5}s`;
+                document.body.appendChild(p);
+            }
+        }
+
+        function replayExperience() {
+            window.location.reload();
+        }
+
+        // ===== ENVELOPE OPEN FUNCTION =====
+        const envelopeMessages = [
+            "Ingatlah kalau rasa lelah dan cemas itu cuma fase sebentar. Hari ini kamu sudah membuktikan semuanya pantas diperjuangkan. 🎓",
+            "Tarik napas dalam-dalam. Masa depan memang belum jelas, tapi langkah pertamamu hari ini sudah luar biasa. Jalani selangkah demi selangkah. 🌿",
+            "Ikut bangga denger kabar kelulusanmu! Simpan rasa lega ini, dan bagikan semangat positifmu ke orang-orang sekitar ya! ☀️",
+            "Kampus boleh ditinggalkan, tapi kenangan dan ilmunya akan selalu jadi bekal. Selamat melangkah ke babak selanjutnya! 🎓"
+        ];
+        const envelopeOpened = [false, false, false, false];
+
+        function openEnvelope(wrapper, idx) {
+            if (envelopeOpened[idx]) {
+                // Close it back
+                envelopeOpened[idx] = false;
+                document.getElementById('flap-' + idx).classList.remove('opened');
+                document.getElementById('letter-' + idx).classList.remove('slide-up');
+                wrapper.querySelector('.env-icon').classList.remove('hide');
+                return;
+            }
+            envelopeOpened[idx] = true;
+            // Set letter text
+            document.getElementById('ltext-' + idx).innerText = envelopeMessages[idx];
+            // Animate flap open
+            document.getElementById('flap-' + idx).classList.add('opened');
+            // Hide icon
+            wrapper.querySelector('.env-icon').classList.add('hide');
+            // Slide letter up after flap starts
+            setTimeout(() => {
+                document.getElementById('letter-' + idx).classList.add('slide-up');
+            }, 180);
+            // Small confetti burst
+            confetti({ particleCount: 25, spread: 50, origin: { y: 0.65 }, scalar: 0.7, colors: ['#1b2a4a', '#d4af37'] });
+        }
+    </script>
+</body>
+</html>
